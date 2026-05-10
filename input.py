@@ -113,7 +113,10 @@ class Gamepad:
     elif input == triggers_index[1]:
       self.gamepad.right_trigger_float(value)
     elif input == joystick_index[0]:
-      self.gamepad.left_joystick_float(value[0], value[1])
+      if sys.platform == "win32":
+        self.gamepad.left_joystick_float(value[0], value[1])
+      else:
+        self.gamepad.left_joystick_float(value[0], -value[1])
     elif input == joystick_index[1]:
       if sys.platform == "win32":
         self.gamepad.right_joystick_float(value[0], value[1])
